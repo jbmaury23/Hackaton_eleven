@@ -17,7 +17,7 @@ def data_processing(path_to_dataset, validation):
     df = pd.read_csv(path)
 
     # dropping columns with too much missing data 
-    miss_pct = df.isna().mean().sort_values(ascending=False)
+    miss_pct = df.isna().mean().sort_values(ascending=False) # Seing which column has missing values 
     df = df.drop(columns=["TIME_TO_PARADE_2"])
 
     # managing date and time 
@@ -108,6 +108,17 @@ with torch.inference_mode():
     validation_pred = theme_park_model_V0(X_validation)
 
 # Format into submission form 
+
+answer_df = pd.read_csv(validation_path)
+answer_df["y_pred"] = validation_pred.cpu().numpy().flatten()
+answer_df["KEY"] = "Validation"
+answer_df.drop(columns = ["ADJUST_CAPACITY","DOWNTIME","CURRENT_WAIT_TIME","TIME_TO_PARADE_1","TIME_TO_PARADE_2","TIME_TO_NIGHT_SHOW"], inplace=True)
+
+answer_df.to_csv("/Users/antoinechosson/Desktop/hackathon_eleven/submit.csv", index=False)
+
+
+
+
 
 
 
